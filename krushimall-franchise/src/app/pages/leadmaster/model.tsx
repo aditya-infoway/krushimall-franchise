@@ -2045,7 +2045,7 @@ export function ImplementLeadDetailsModal({
 
   const fetchExecutives = async () => {
     try {
-      const res = await apiHelper.get("/employees");
+      const res = await apiHelper.get("/franchises/employees");
 
       const data = Array.isArray(res.data?.data)
         ? res.data.data

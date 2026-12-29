@@ -13,13 +13,12 @@ export const usermaster: NavigationTree = {
       title: "Create Account",
       path: "/usermaster/account",
     },
-    // {
-    //  id: "employee",
-    //  type: "item",
-    //  title: "Create Employee",
-    //  path: "/usermaster/employee",
-
-    // },
+    {
+     id: "employee",
+     type: "item",
+     title: "Create Employee",
+     path: "/usermaster/employee",
+    },
     // {
     //  id: "createbroker",
     //  type: "item",
