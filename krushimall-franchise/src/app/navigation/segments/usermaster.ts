@@ -8,6 +8,7 @@ export const usermaster: NavigationTree = {
   path: "/usermaster",
   childs: [
     {
+      
       id: "account",
       type: "item",
       title: "Create Account",
