@@ -422,6 +422,58 @@ const protectedRoutes: RouteObject = {
         },
 
         {
+          path: "enquirysettings",
+          children: [
+            {
+              path: "enquirytype",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/enquirysettings/enquirytype")
+                ).default,
+              }),
+            },
+            {
+              path: "enquirysource",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/enquirysettings/enquirysource")
+                ).default,
+              }),
+            },
+            {
+              path: "profession",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/enquirysettings/profession")
+                ).default,
+              }),
+            },
+            {
+              path: "banker",
+              lazy: async () => ({
+                Component: (await import("@/app/pages/enquirysettings/banker"))
+                  .default,
+              }),
+            },
+            {
+              path: "finance",
+              lazy: async () => ({
+                Component: (await import("@/app/pages/enquirysettings/finance"))
+                  .default,
+              }),
+            },
+            {
+              path: "enquirystatus",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/enquirysettings/enquirystatus")
+                ).default,
+              }),
+            },
+          ],
+        },
+
+        {
           path: "goodscontrol",
           children: [
             {

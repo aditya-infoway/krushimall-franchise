@@ -153,7 +153,7 @@ const [branchOptions, setBranchOptions] = useState<any[]>([]);
  
   const getTeamLeads = async (department: string) => {
     const res = await apiHelper.get(
-      `/employees/team-leads?department=${department}`,
+      `/franchises/employees/team-leads?department=${department}`,
     );
 
     setTeamLeadOptions(
@@ -165,7 +165,6 @@ const [branchOptions, setBranchOptions] = useState<any[]>([]);
   };
   const formValidationRules = {
     department: { required: "Department is required" },
-    branchId: { required: "Branch is required" },
     role: { required: "Role is required" },
     employeeName: { required: "Employee name is required" },
     mobileNumber: {
@@ -222,7 +221,7 @@ const [branchOptions, setBranchOptions] = useState<any[]>([]);
   ];
   const getDepartments = async () => {
     try {
-      const res = await apiHelper.get("/employees/departments");
+      const res = await apiHelper.get("/franchises/employees/departments");
 
       setDepartmentOptions(
         res.data.map((item: any) => ({
@@ -238,7 +237,7 @@ const [branchOptions, setBranchOptions] = useState<any[]>([]);
   const getRoles = async (departmentId: number) => {
     try {
       const res = await apiHelper.get(
-        `/employees/roles/department/${departmentId}`,
+        `/franchises/employees/roles/department/${departmentId}`,
       );
 
       setRoleOptions(
@@ -254,7 +253,7 @@ const [branchOptions, setBranchOptions] = useState<any[]>([]);
 
   const getEmployees = async () => {
     try {
-      const response = await apiHelper.get("/employees");
+      const response = await apiHelper.get("/franchises/employees");
 
       setEmployees(response.data || []);
     } catch (error) {
@@ -263,7 +262,7 @@ const [branchOptions, setBranchOptions] = useState<any[]>([]);
   };
 const getBranches = async () => {
   try {
-    const branches = await apiHelper.get("/branch");
+    const branches = await apiHelper.get("/franchises/branch");
 
    
 
@@ -303,7 +302,7 @@ const getBranches = async () => {
 
   const handleOpenEditDrawer = async (item: Employee) => {
     try {
-      const response = await apiHelper.get(`/employees/${item.id}`);
+      const response = await apiHelper.get(`/franchises/employees/${item.id}`);
 
       const employee = response.data;
 
@@ -359,7 +358,7 @@ const getBranches = async () => {
     try {
       if (isBulkDelete) {
         await Promise.all(
-          selectedIds.map((id) => apiHelper.delete(`/employees/${id}`)),
+          selectedIds.map((id) => apiHelper.delete(`/franchises/employees/${id}`)),
         );
         toast.success(`${selectedIds.length} employees deleted successfully!`);
         setSelectedIds([]);
@@ -368,7 +367,7 @@ const getBranches = async () => {
         setConfirmState("success");
       } else {
         if (deleteTargetId === null) return;
-        await apiHelper.delete(`/employees/${deleteTargetId}`);
+        await apiHelper.delete(`/franchises/employees/${deleteTargetId}`);
         toast.success("Employee deleted successfully!");
         await getEmployees();
         setDeleteTargetId(null);
@@ -388,7 +387,7 @@ const getBranches = async () => {
 
   const handleToggleStatus = async (id: number) => {
     try {
-      await apiHelper.patch(`/employees/toggle-status/${id}`, {});
+      await apiHelper.patch(`/franchises/employees/toggle-status/${id}`, {});
 
       getEmployees();
     } catch (error) {
@@ -411,10 +410,10 @@ const getBranches = async () => {
       };
 
       if (editId) {
-        await apiHelper.put(`/employees/${editId}`, payload);
+        await apiHelper.put(`/franchises/employees/${editId}`, payload);
         toast.success("Employee updated successfully!");
       } else {
-        await apiHelper.post("/employees", payload);
+        await apiHelper.post("/franchises/employees", payload);
         toast.success("Employee created successfully!");
       }
 
@@ -1030,7 +1029,7 @@ const getBranches = async () => {
                 className="flex h-full flex-col"
               >
                 {/* Header */}
-                <div className="dark:border-dark-500 flex items-center justify-between border-b border-gray-200 px-5 py-4">
+                <div className="dark:border-dark-500 flex items-center justify-between border-b bg-primary-600 border-gray-200 px-5 py-4">
                   <h2 className="dark:text-dark-50 text-lg font-semibold text-gray-800">
                     {editId !== null ? "Edit Employee" : "Add Employee"}
                   </h2>
@@ -1093,7 +1092,7 @@ const getBranches = async () => {
                      <Controller
   name="branchId"
   control={control}
-  rules={{ required: "Branch is required" }}
+
   render={({ field, fieldState }) => (
     <Combobox
       label={

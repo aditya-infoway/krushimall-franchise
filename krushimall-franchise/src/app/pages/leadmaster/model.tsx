@@ -1043,7 +1043,7 @@ function ReviewLeadSummaryStep({
   const [enquiryStatuses, setEnquiryStatuses] = useState([]);
   const [accounts, setAccounts] = useState([]);
   const fetchProfessions = async () => {
-    const res = await apiHelper.get("/professions");
+    const res = await apiHelper.get("/franchises/professions");
 
     const data = Array.isArray(res.data?.data)
       ? res.data.data
@@ -1081,7 +1081,7 @@ function ReviewLeadSummaryStep({
     }
   };
   const fetchEnquiryTypes = async () => {
-    const res = await apiHelper.get("/enquiry-types");
+    const res = await apiHelper.get("/franchises/enquiry-types");
 
     const data = Array.isArray(res.data?.data)
       ? res.data.data
@@ -1099,7 +1099,7 @@ function ReviewLeadSummaryStep({
   };
 
   const fetchEnquirySources = async () => {
-    const res = await apiHelper.get("/enquiry-sources");
+    const res = await apiHelper.get("/franchises/enquiry-sources");
 
     const data = Array.isArray(res.data?.data)
       ? res.data.data
@@ -1116,7 +1116,7 @@ function ReviewLeadSummaryStep({
   };
 
   const fetchEnquiryStatuses = async () => {
-    const res = await apiHelper.get("/enquiry-statuses");
+    const res = await apiHelper.get("/franchises/enquiry-statuses");
 
     const data = Array.isArray(res.data?.data)
       ? res.data.data
@@ -2045,7 +2045,7 @@ export function ImplementLeadDetailsModal({
 
   const fetchExecutives = async () => {
     try {
-      const res = await apiHelper.get("/employees");
+      const res = await apiHelper.get("/franchises/employees");
 
       const data = Array.isArray(res.data?.data)
         ? res.data.data
@@ -2321,7 +2321,7 @@ export function ImplementLeadDetailsModal({
   };
   const fetchFinances = async () => {
     try {
-      const res = await apiHelper.get("/finances");
+      const res = await apiHelper.get("/franchises/finances");
 
       const data = Array.isArray(res.data)
         ? res.data
