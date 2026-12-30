@@ -180,6 +180,8 @@ export default function BankReceipt() {
       (type) => ({ id: type, name: type }),
     ),
   ];
+
+  
   // Filter states
   const [filterType, setFilterType] = useState("All");
   const [filterDateFrom, setFilterDateFrom] = useState<any>(null);
@@ -638,7 +640,9 @@ export default function BankReceipt() {
 
   const handlePrint = async (item: BankReceipt) => {
     try {
-      const blob = await apiHelper.getBlob(`/franchises/bank-receipts/${item.id}/print`);
+      const blob = await apiHelper.getBlob(
+        `/franchises/bank-receipts/${item.id}/print`,
+      );
       const url = window.URL.createObjectURL(blob);
       window.open(url, "_blank");
       setTimeout(() => window.URL.revokeObjectURL(url), 60000);

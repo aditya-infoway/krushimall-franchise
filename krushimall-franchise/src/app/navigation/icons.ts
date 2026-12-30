@@ -13,6 +13,7 @@ import {
   Battery100Icon,
   UsersIcon,
   ArchiveBoxIcon,
+  BeakerIcon,
 } from "@heroicons/react/24/outline";
 import { ElementType } from "react";
 import {
@@ -64,4 +65,5 @@ export const navigationIcons: Record<string, ElementType> = {
   implement: WrenchScrewdriverIcon,
   usermaster: UsersIcon,
   leadmaster: ChartBarIcon,
+  irrigation: BeakerIcon,
 };

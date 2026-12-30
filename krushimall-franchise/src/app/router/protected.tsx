@@ -268,6 +268,66 @@ const protectedRoutes: RouteObject = {
         },
 
         {
+          path: "irrigation",
+          children: [
+            {
+              path: "IrrigationBrandPage",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/irrigation/IrrigationBrandPage")
+                ).default,
+              }),
+            },
+            {
+              path: "IrrigationItemPage",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/irrigation/IrrigationItemPage")
+                ).default,
+              }),
+            },
+            {
+              path: "irrigation-purchase",
+              children: [
+                // ← nested children
+                {
+                  index: true,
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/irrigation/irrigation-purchase/irrigation")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "add",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/irrigation/irrigation-purchase/purchasebill")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "edit/:id",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/irrigation/irrigation-purchase/purchasebill")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "inward/:id",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/irrigation/irrigation-purchase/purchaseitemlist")
+                    ).default,
+                  }),
+                },
+              ],
+            },
+          ],
+        },
+
+        {
           path: "implement",
           children: [
             {
@@ -513,6 +573,22 @@ const protectedRoutes: RouteObject = {
               lazy: async () => ({
                 Component: (
                   await import("@/app/pages/goodscontrol/TyreStockHistory")
+                ).default,
+              }),
+            },
+            {
+              path: "IrrigationInventory",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/goodscontrol/IrrigationInventory")
+                ).default,
+              }),
+            },
+            {
+              path: "IrrigationHistory/history/:id",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/goodscontrol/IrrigationHistory")
                 ).default,
               }),
             },

@@ -85,12 +85,12 @@ const ImplementQuotationEdit = () => {
           variantResponse,
           colourResponse,
         ] = await Promise.all([
-          apiHelper.get(`/implement-leads/${id}`),
-          apiHelper.get("/implement-category"),
-          apiHelper.get("/implement-brand"),
-          apiHelper.get("/implement-model"),
-          apiHelper.get("/implement-variant"),
-          apiHelper.get("/implement-colour"),
+          apiHelper.get(`/franchises/implement-leads/${id}`),
+          apiHelper.get("/franchises/implement-category"),
+          apiHelper.get("/franchises/implement-brand"),
+          apiHelper.get("/franchises/implement-model"),
+          apiHelper.get("/franchises/implement-variant"),
+          apiHelper.get("/franchises/implement-colour"),
         ]);
 
         const leadData =
@@ -229,7 +229,7 @@ const ImplementQuotationEdit = () => {
 
     setSaving(true);
    try {
-  await apiHelper.put(`/implement-leads/${id}/quotation`, {
+  await apiHelper.put(`/franchises/implement-leads/${id}/quotation`, {
     implementCategoryId: Number(categoryId),
     implementBrandId: Number(brandId),
     implementModelId: Number(modelId),

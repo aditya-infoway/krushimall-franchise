@@ -9,11 +9,14 @@ import apiHelper from "@/utils/apiHelper";
 const PREFIX_OPTIONS = [
   { value: "BATTERY_PURCHASE", label: "BATTERY PURCHASE" },
   { value: "TYRE_PURCHASE", label: "TYRE PURCHASE" },
+  { value: "IRRIGATION_PURCHASE", label: "IRRIGATION PURCHASE" },
   { value: "IMPLEMENT_PURCHASE", label: "IMPLEMENT PURCHASE" },
   { value: "CASH_PAYMENT", label: "CASH PAYMENT" },
+  { value: "CASH_RECEIPT", label: "CASH RECEIPT" },
   { value: "BANK_PAYMENT", label: "BANK PAYMENT" },
   { value: "BANK_RECEIPT", label: "BANK RECEIPT" },
   { value: "CONTRA", label: "CONTRA" },
+  { value: "IMPLEMENT_QUOTATION", label: "IMPLEMENT QUOTATION/Lead" },
 ];
 
 export default function General() {

@@ -25,5 +25,11 @@ export const goodcontrol: NavigationTree = {
       title: "Tyre Inventory",
       path: "/goodscontrol/TyreInventory",
     },
+    {
+      id: "IrrigationInventory",
+      type: "item",
+      title: "Irrigation Inventory",
+      path: "/goodscontrol/IrrigationInventory",
+    },
   ],
 };

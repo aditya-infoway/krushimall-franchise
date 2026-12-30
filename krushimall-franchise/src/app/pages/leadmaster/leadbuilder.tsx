@@ -179,6 +179,7 @@ export default function ImplementLeadBuilder() {
     setSelectedPaymentLeadId(id);
     setShowPaymentDrawer(true);
   };
+  
   return (
     <div className="relative min-h-screen space-y-6 p-4 pb-28 text-gray-900 md:p-6 dark:text-gray-100">
       {/* Page Header */}

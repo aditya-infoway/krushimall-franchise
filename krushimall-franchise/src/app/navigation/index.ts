@@ -3,6 +3,7 @@ import { battery } from "./segments/battery";
 import { dashboards } from "./segments/dashboards";
 import { goodcontrol } from "./segments/goodscontrol";
 import { implement } from "./segments/implement";
+import { irrigation } from "./segments/irrigation";
 import { leadmaster } from "./segments/leadmaster";
 
 import { logout } from "./segments/logout";
@@ -12,6 +13,7 @@ export const navigation = [
   dashboards,
   battery,
   tyre,
+  irrigation,
   implement,
   leadmaster,
   goodcontrol,
