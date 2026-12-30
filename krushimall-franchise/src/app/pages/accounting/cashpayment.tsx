@@ -124,7 +124,7 @@ const PURCHASE_TYPES = [
   },
   { value: "tyre", label: "Tyre Purchase", endpoint: `${BASE}/tyre` },
   { value: "battery", label: "Battery Purchase", endpoint: `${BASE}/battery` },
-  { value: "irrigation", label: "Irrigation Purchase", endpoint: "" }, // baad mein
+  { value: "irrigation", label: "Irrigation Purchase", endpoint: `${BASE}/irrigation` },// baad mein
 ];
 export default function CashPayment() {
   const [rows, setRows] = useState<CashPayment[]>([]);

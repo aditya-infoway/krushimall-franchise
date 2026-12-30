@@ -181,7 +181,6 @@ export default function BankReceipt() {
     ),
   ];
 
-  
   // Filter states
   const [filterType, setFilterType] = useState("All");
   const [filterDateFrom, setFilterDateFrom] = useState<any>(null);
@@ -359,9 +358,9 @@ export default function BankReceipt() {
 
   const getImplementLeads = async () => {
     try {
- const res = await apiHelper.get(
-  `/franchises/bank-receipts/pending-implement-leads?companyId=${companyId}&financialYearId=${financialYearId}`,
-);
+      const res = await apiHelper.get(
+        `/franchises/bank-receipts/pending-implement-leads?companyId=${companyId}&financialYearId=${financialYearId}`,
+      );
       const leads = res.data || [];
 
       setImplementLeadOptions(
@@ -1272,7 +1271,6 @@ export default function BankReceipt() {
                         searchFields={["quotationNo", "customerName", "mobile"]}
                         error={errors.leadNo}
                         columns={leadColumns}
-                     
                       />
                       {selectedLead &&
                         selectedLead.pendingAmount !== null &&
