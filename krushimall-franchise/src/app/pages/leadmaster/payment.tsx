@@ -62,7 +62,9 @@ export function PaymentDrawer({
     if (!leadId) return;
     setLoading(true);
     try {
-  const res = await apiHelper.get(`/implement-leads/${leadId}/payments`);
+const res = await apiHelper.get(
+  `/franchises/implement-leads/${leadId}/payments`,
+);
       const list = res.data?.payments ?? []; // ✅ correct unwrap
       setPayments(list);
     } catch (error) {

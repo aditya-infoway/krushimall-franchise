@@ -62,7 +62,7 @@ export default function QuotationHistory() {
       setLoading(true);
 
       const response = await apiHelper.get(
-        "/implement-leads/quotation-history",
+        "/franchises/implement-leads/quotation-history",
       );
 
       setQuotationHistory(response.data || []);

@@ -114,27 +114,17 @@ const entriesOptions = [
   { id: 100, name: "100" },
 ];
 // NOTE: endpoints apne backend ke hisaab se change kar lena
+const BASE = "/franchises/cash-payments/pending-purchases";
+
 const PURCHASE_TYPES = [
-  {
-    value: "tractor",
-    label: "Tractor Purchase",
-    endpoint: "/purchases/pending",
-  },
-  {
-    value: "accessories",
-    label: "Accessories Purchase",
-    endpoint: "/accessories-purchase/pending",
-  },
-  {
-    value: "sparepart",
-    label: "Sparepart Purchase",
-    endpoint: "/sparepart-purchase/pending",
-  },
   {
     value: "implement",
     label: "Implement Purchase",
-    endpoint: "/implement-purchase/pending",
+    endpoint: `${BASE}/implement`,
   },
+  { value: "tyre", label: "Tyre Purchase", endpoint: `${BASE}/tyre` },
+  { value: "battery", label: "Battery Purchase", endpoint: `${BASE}/battery` },
+  { value: "irrigation", label: "Irrigation Purchase", endpoint: "" }, // baad mein
 ];
 export default function CashPayment() {
   const [rows, setRows] = useState<CashPayment[]>([]);
@@ -362,12 +352,13 @@ export default function CashPayment() {
       newErrors.amount = "Amount must be greater than 0";
     }
 
-    // Payment Proof — abhi optional hai.
-    // Required karna ho toh yeh uncomment kar do:
-    // if (!paymentProof && editId === null) {
-    //   newErrors.paymentProof = "Payment proof is required";
-    // }
-
+    if (form.type === "Purchase") {
+      if (!purchaseBill?.value) {
+        newErrors.purchaseBill = "Purchase Bill is required";
+      } else if (amount > Number(purchaseBill.pendingAmount)) {
+        newErrors.amount = "Amount cannot exceed the pending amount";
+      }
+    }
     setErrors(newErrors);
 
     return Object.keys(newErrors).length === 0;
@@ -480,6 +471,7 @@ export default function CashPayment() {
       setPurchaseBills([]);
       setPaymentProof(null);
       await getCashPayments();
+      await getAccounts();
       await getVoucherNo();
     } catch (error: any) {
       console.log(error);
@@ -517,7 +509,9 @@ export default function CashPayment() {
   }, [filterType, filterDateFrom, filterDateTo, search]);
   const handleExportExcel = async () => {
     try {
-      const blob = await apiHelper.getBlob("/franchises/cash-payments/export/excel");
+      const blob = await apiHelper.getBlob(
+        "/franchises/cash-payments/export/excel",
+      );
 
       const url = window.URL.createObjectURL(blob);
 
@@ -1023,6 +1017,12 @@ export default function CashPayment() {
                           ]}
                           onChange={(value: any) => {
                             setPurchaseBill(value);
+                            setErrors((prev) => ({
+                              ...prev,
+                              purchaseBill: "",
+                              amount: "",
+                              oppAccount: "",
+                            }));
 
                             const purchase = purchaseBills.find(
                               (p) => p.value === value?.value,

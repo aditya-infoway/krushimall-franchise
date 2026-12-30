@@ -161,7 +161,7 @@ export default function Followup() {
       : followups;
   const fetchFollowups = async () => {
     try {
-      const res = await apiHelper.get(`/implement-followup/lead/${id}/latest`);
+      const res = await apiHelper.get(`/franchises/implement-followups/lead/${id}/latest`);
 
       setFollowups(res.data || []);
     } catch (error) {
@@ -181,7 +181,7 @@ export default function Followup() {
   useEffect(() => {
     const fetchLead = async () => {
       try {
-        const res = await apiHelper.get(`/implement-leads/${id}`);
+        const res = await apiHelper.get(`/franchises/implement-leads/${id}`);
         setLead(res.data || res);
       } catch (error) {
         console.error(error);
@@ -216,7 +216,7 @@ export default function Followup() {
         discussion,
       };
 
-      const res = await apiHelper.post("/implement-followup", payload);
+      const res = await apiHelper.post("/franchises/implement-followups", payload);
 
       console.log("Saved:", res);
 

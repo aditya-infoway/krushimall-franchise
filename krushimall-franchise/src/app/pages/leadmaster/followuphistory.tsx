@@ -55,7 +55,7 @@ const FollowupHistory: React.FC = () => {
   const fetchHistory = async () => {
     try {
       setLoading(true);
-   const res = await apiHelper.get(`/implement-followup/lead/${id}`);
+   const res = await apiHelper.get(`/franchises/implement-followups/lead/${id}`);
       setFollowups(res.data || []);
       setLead(res.lead || null);
     } catch (error) {

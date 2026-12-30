@@ -57,7 +57,7 @@ export default function ImplementTestdriveHistory() {
     try {
       setLoading(true);
 
-      const response = await apiHelper.get("/implement-test-drives/history");
+      const response = await apiHelper.get("/franchises/implement-test-drives/history");
 
       setTestDriveHistory(response.data);
     } catch (error) {
@@ -120,7 +120,7 @@ export default function ImplementTestdriveHistory() {
   // ------------------------------------------
 
   const handleView = (leadId: number) => {
-    navigate(`/leadmaster/implement/testdrivehistory/${leadId}`);
+    navigate(`/leadmaster/testdrivehistory/${leadId}`);
   };
 
   return (

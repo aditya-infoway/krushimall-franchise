@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import {
   Printer,
   Search,
-    Eye, 
+  Eye,
   Check,
   Filter,
   ChevronDown,
@@ -46,7 +46,7 @@ interface CashReceipt {
   createdBy: string;
   leadNo?: string;
   jobCardNo?: string;
-    paymentProof?: string | null;
+  paymentProof?: string | null;
 }
 
 const CASH_ACCOUNTS = [
@@ -182,10 +182,10 @@ export default function CashReceipt() {
   const currentItems = filteredRows.slice(indexOfFirstItem, indexOfLastItem);
 
   useEffect(() => {
-  if (currentPage > totalPages && totalPages > 0) {
-    setCurrentPage(totalPages);
-  }
-}, [currentPage, totalPages]);
+    if (currentPage > totalPages && totalPages > 0) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
 
   const [leadOptions, setLeadOptions] = useState<any[]>([]);
   const [implementLeadOptions, setImplementLeadOptions] = useState<any[]>([]);
@@ -308,7 +308,9 @@ export default function CashReceipt() {
   // Implement leads (pending amount ke saath)
   const getImplementLeads = async () => {
     try {
-      const res = await apiHelper.get("/franchises/cash-receipts/implement-leads/pending");
+      const res = await apiHelper.get(
+        "/franchises/cash-receipts/pending-implement-leads",
+      );
 
       const leads = res.data || [];
 
@@ -361,7 +363,7 @@ export default function CashReceipt() {
       }
 
       const res = await apiHelper.get(
-        `/franchises/cash-receipts/voucher?companyId=${companyId}&financialYearId=${financialYearId}`,
+        `/franchises/cash-receipts/generate-voucher?companyId=${companyId}&financialYearId=${financialYearId}`,
       );
 
       console.log("Voucher API:", res);
@@ -418,7 +420,7 @@ export default function CashReceipt() {
   }, []);
   const handleAdd = async () => {
     setEditId(null);
-        setPaymentProof(null); 
+    setPaymentProof(null);
     setErrors({});
     setForm({
       ...initialForm,
@@ -530,7 +532,7 @@ export default function CashReceipt() {
       toast.error("Company or financial year is not selected");
       return;
     }
-  try {
+    try {
       const formData = new FormData();
 
       const dateValue = Array.isArray(form.date) ? form.date[0] : form.date;
@@ -606,7 +608,9 @@ export default function CashReceipt() {
   }, [filterType, filterDateFrom, filterDateTo, search]);
   const downloadExcel = async () => {
     try {
-      const blob = await apiHelper.getBlob("/franchises/cash-receipts/export/excel");
+      const blob = await apiHelper.getBlob(
+        "/franchises/cash-receipts/export/excel",
+      );
 
       const url = window.URL.createObjectURL(blob);
 
@@ -626,7 +630,9 @@ export default function CashReceipt() {
 
   const handlePrint = async (item: CashReceipt) => {
     try {
-      const blob = await apiHelper.getBlob(`/franchises/cash-receipts/${item.id}/print`);
+      const blob = await apiHelper.getBlob(
+        `/franchises/cash-receipts/${item.id}/print`,
+      );
       const url = window.URL.createObjectURL(blob);
       window.open(url, "_blank");
       setTimeout(() => window.URL.revokeObjectURL(url), 60000);
@@ -641,7 +647,11 @@ export default function CashReceipt() {
   ).replace(/\/api\/?$/, "");
 
   const handleViewProof = (proofPath: string) => {
-    window.open(`${FILE_BASE_URL}${proofPath}`, "_blank", "noopener,noreferrer");
+    window.open(
+      `${FILE_BASE_URL}${proofPath}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
   // Lead <-> Implement Lead badalne par purani selection clear (options alag hain)
   const switchLeadType = (t: "Lead" | "Implement Lead") => {
@@ -884,7 +894,7 @@ export default function CashReceipt() {
                     <td className="px-3 py-3 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">
                       {item.createdBy}
                     </td>
-                                      <td className="px-3 py-3 text-center whitespace-nowrap">
+                    <td className="px-3 py-3 text-center whitespace-nowrap">
                       <div className="flex items-center justify-center gap-1">
                         <button
                           type="button"
@@ -987,13 +997,13 @@ export default function CashReceipt() {
               <span>entries</span>
             </div>
 
-         <div className="order-2 flex justify-center md:w-1/3">
-  <SmartPagination
-    currentPage={currentPage}
-    totalPages={totalPages}
-    onPageChange={setCurrentPage}
-  />
-</div>
+            <div className="order-2 flex justify-center md:w-1/3">
+              <SmartPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </div>
             <div className="order-3 flex items-center justify-center text-sm text-gray-500 select-none md:w-1/3 md:justify-end dark:text-gray-400">
               <span>
                 {totalItems === 0 ? 0 : indexOfFirstItem + 1} -{" "}
@@ -1095,12 +1105,12 @@ export default function CashReceipt() {
                         }));
                       }}
                     />
-                    <Radio
+                    {/* <Radio
                       label="Lead"
                       name="type"
                       checked={form.type === "Lead"}
                       onChange={() => switchLeadType("Lead")}
-                    />
+                    /> */}
                     <Radio
                       label="Implement Lead"
                       name="type"
@@ -1149,7 +1159,6 @@ export default function CashReceipt() {
                         searchFields={["quotationNo", "customerName", "mobile"]}
                         error={errors.leadNo}
                         columns={leadColumns}
-                          mobileTableScroll
                       />
                       {selectedLead &&
                         selectedLead.pendingAmount !== null &&
@@ -1177,7 +1186,7 @@ export default function CashReceipt() {
                     />
                   )}
                 </div>
-                  <div className="border-t border-dashed border-blue-300 dark:border-blue-700" />
+                <div className="border-t border-dashed border-blue-300 dark:border-blue-700" />
                 {/* Row 1: Cash Account | Voucher No | Date */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <div>
@@ -1333,8 +1342,8 @@ export default function CashReceipt() {
                     className="dark:border-dark-500 dark:bg-dark-600 w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm"
                   />
                 </div>
-                  <div className="border-t border-dashed border-blue-300 dark:border-blue-700" />
-                                {/* Row 4: Payment Proof (Image / PDF) */}
+                <div className="border-t border-dashed border-blue-300 dark:border-blue-700" />
+                {/* Row 4: Payment Proof (Image / PDF) */}
                 <PaymentProofDropzone
                   file={paymentProof}
                   onChange={setPaymentProof}

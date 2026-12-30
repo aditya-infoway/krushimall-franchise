@@ -87,34 +87,31 @@ export default function ImplementTestDriveHistoryDetails() {
   // GET ONE LEAD QUOTATION HISTORY
   // ------------------------------------------
 
-  const fetchHistory = async () => {
-    try {
-      setLoading(true);
+const fetchHistory = async () => {
+  try {
+    setLoading(true);
 
-      const response = await apiHelper.get(
-        `/implement-test-drives/history/${id}`,
-      );
+    const response = await apiHelper.get(
+      `/franchises/implement-test-drives/history/${id}`,
+    );
 
-      console.log(response.data);
+    const list = response.data || [];
+    const account = list[0]?.implementLead?.customer;
 
-      const rows = response.data;
+    setCustomer({
+      customerName: account?.accountName || "-",
+      mobile: account?.mobile || "-",
+      city: account?.city || "-",
+    });
 
-      setHistory(rows);
-
-      if (rows.length > 0) {
-        setCustomer({
-          customerName: rows[0].lead?.customer?.accountName ?? "-",
-          mobile: rows[0].lead?.customer?.mobile ?? "-",
-          city: rows[0].lead?.customer?.city ?? "-",
-        });
-      }
-    } catch (error) {
-      console.error(error);
-      setHistory([]);
-    } finally {
-      setLoading(false);
-    }
-  };
+    setHistory(list);
+  } catch (error) {
+    console.error("Failed to fetch test drive history:", error);
+    setHistory([]);
+  } finally {
+    setLoading(false);
+  }
+};
   useEffect(() => {
     if (id) {
       fetchHistory();

@@ -88,7 +88,7 @@ export default function ImplementQuotationHistoryDetails() {
       setLoading(true);
 
       const response = await apiHelper.get(
-        `/implement-leads/quotation-history/${id}`,
+        `/franchises/implement-leads/quotation-history/${id}`,
       );
 
       console.log("QUOTATION DETAILS:", response);

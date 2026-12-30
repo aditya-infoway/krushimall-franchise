@@ -146,11 +146,11 @@ export function ImplementTestDriveModal({
     try {
       const [catRes, brandRes, modelRes, variantRes, colourRes] =
         await Promise.all([
-          apiHelper.get("/implement-category"),
-          apiHelper.get("/implement-brand"),
-          apiHelper.get("/implement-model"),
-          apiHelper.get("/implement-variant"),
-          apiHelper.get("/implement-colour"),
+          apiHelper.get("/franchises/implement-category"),
+          apiHelper.get("/franchises/implement-brand"),
+          apiHelper.get("/franchises/implement-model"),
+          apiHelper.get("/franchises/implement-variant"),
+          apiHelper.get("/franchises/implement-colour"),
         ]);
 
       const active = (res: any) =>
@@ -244,8 +244,7 @@ export function ImplementTestDriveModal({
         placeOfTestDrive: data.placeOfTestDrive,
       };
 
-      await apiHelper.post("/implement-test-drives", payload);
-
+    await apiHelper.post("/franchises/implement-test-drives", payload);
       toast.success("Test drive added successfully!");
       if (onSuccess) onSuccess();
       onClose();

@@ -357,7 +357,9 @@ export default function BankReceipt() {
 
   const getImplementLeads = async () => {
     try {
-      const res = await apiHelper.get("/franchises/bank-receipts/implement-leads/pending");
+ const res = await apiHelper.get(
+  `/franchises/bank-receipts/pending-implement-leads?companyId=${companyId}&financialYearId=${financialYearId}`,
+);
       const leads = res.data || [];
 
       setImplementLeadOptions(
@@ -1211,12 +1213,12 @@ export default function BankReceipt() {
                         }));
                       }}
                     />
-                    <Radio
+                    {/* <Radio
                       label="Lead "
                       name="type"
                       checked={form.type === "Lead Cancel"}
                       onChange={() => switchLeadType("Lead Cancel")}
-                    />
+                    /> */}
                     <Radio
                       label="Implement Lead "
                       name="type"
@@ -1266,7 +1268,7 @@ export default function BankReceipt() {
                         searchFields={["quotationNo", "customerName", "mobile"]}
                         error={errors.leadNo}
                         columns={leadColumns}
-                        mobileTableScroll
+                     
                       />
                       {selectedLead &&
                         selectedLead.pendingAmount !== null &&

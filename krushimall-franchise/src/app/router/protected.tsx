@@ -632,62 +632,62 @@ const protectedRoutes: RouteObject = {
                   .default,
               }),
             },
-            // {
-            //   path: "implement/Followup/:id",
-            //   lazy: async () => ({
-            //     Component: (
-            //       await import("@/app/pages/leadmaster/implementleadbuilder/followup")
-            //     ).default,
-            //   }),
-            // },
-            // {
-            //   path: "implement/followups/history/:id",
-            //   lazy: async () => ({
-            //     Component: (
-            //       await import("@/app/pages/leadmaster/implementleadbuilder/followuphistory")
-            //     ).default,
-            //   }),
-            // },
-            // {
-            //   path: "implement/quotation/edit/:id",
-            //   lazy: async () => ({
-            //     Component: (
-            //       await import("@/app/pages/leadmaster/implementleadbuilder/implementquotationedit")
-            //     ).default,
-            //   }),
-            // },
-            // {
-            //   path: "implement/quotationhistory",
-            //   lazy: async () => ({
-            //     Component: (
-            //       await import("@/app/pages/leadmaster/implementleadbuilder/implementQuotationHistory")
-            //     ).default,
-            //   }),
-            // },
-            // {
-            //   path: "implement/quotationhistory/:id",
-            //   lazy: async () => ({
-            //     Component: (
-            //       await import("@/app/pages/leadmaster/implementleadbuilder/impQuotationHistoryDetails")
-            //     ).default,
-            //   }),
-            // },
-            // {
-            //   path: "implement/testdrivehistory",
-            //   lazy: async () => ({
-            //     Component: (
-            //       await import("@/app/pages/leadmaster/implementleadbuilder/implementtextdrivehistory")
-            //     ).default,
-            //   }),
-            // },
-            // {
-            //   path: "implement/testdrivehistory/:id",
-            //   lazy: async () => ({
-            //     Component: (
-            //       await import("@/app/pages/leadmaster/implementleadbuilder/imptextdrivehistoryDetails")
-            //     ).default,
-            //   }),
-            // },
+            {
+              path: "implement/Followup/:id",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/leadmaster/followup")
+                ).default,
+              }),
+            },
+            {
+              path: "implement/followups/history/:id",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/leadmaster/followuphistory")
+                ).default,
+              }),
+            },
+            {
+              path: "implement/quotation/edit/:id",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/leadmaster/implementquotationedit")
+                ).default,
+              }),
+            },
+            {
+              path: "quotationhistory",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/leadmaster/implementQuotationHistory")
+                ).default,
+              }),
+            },
+            {
+              path: "quotationhistory/:id",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/leadmaster/impQuotationHistoryDetails")
+                ).default,
+              }),
+            },
+                      {
+              path: "testdrivehistory",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/leadmaster/implementtextdrivehistory")
+                ).default,
+              }),
+            },
+            {
+              path: "testdrivehistory/:id",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/leadmaster/imptextdrivehistoryDetails")
+                ).default,
+              }),
+            },
             // {
             //   path: "deliverychallan",
             //   lazy: async () => ({
@@ -704,6 +704,37 @@ const protectedRoutes: RouteObject = {
             //     ).default,
             //   }),
             // },
+          ],
+        },
+ {
+          path: "followups",
+          children: [
+            {
+              index: true,
+              element: <Navigate to="todayfollowups" replace />,
+            },
+            {
+              path: "todayfollowups",
+              lazy: async () => ({
+                Component: (await import("@/app/pages/followup/todayfolloups"))
+                  .default,
+              }),
+            },
+            {
+              path: "follow-up/:id", // Add :id param
+              lazy: async () => ({
+                Component: (await import("@/app/pages/followup/follow-up"))
+                  .default,
+              }),
+            },
+            {
+              path: "history/:id",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/followup/followuphistory")
+                ).default,
+              }),
+            },
           ],
         },
 

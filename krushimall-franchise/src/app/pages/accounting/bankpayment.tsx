@@ -136,27 +136,18 @@ const entriesOptions = [
   { id: 100, name: "100" },
 ];
 // NOTE: endpoints apne backend ke actual routes se match kar lena
+// Pending credit bill endpoints
+const BASE = "/franchises/bank-payments/pending-purchases";
+
 const PURCHASE_TYPES = [
-  {
-    value: "tractor",
-    label: "Tractor Purchase",
-    endpoint: "/purchases/pending",
-  },
-  {
-    value: "accessories",
-    label: "Accessories Purchase",
-    endpoint: "/accessories-purchase/pending",
-  },
-  {
-    value: "sparepart",
-    label: "Sparepart Purchase",
-    endpoint: "/sparepart-purchase/pending",
-  },
   {
     value: "implement",
     label: "Implement Purchase",
-    endpoint: "/implement-purchase/pending",
+    endpoint: `${BASE}/implement`,
   },
+  { value: "tyre", label: "Tyre Purchase", endpoint: `${BASE}/tyre` },
+  { value: "battery", label: "Battery Purchase", endpoint: `${BASE}/battery` },
+  { value: "irrigation", label: "Irrigation Purchase", endpoint: "" }, // not built yet
 ];
 export default function BankPayment() {
   const [rows, setRows] = useState<BankPayment[]>([]);
@@ -421,7 +412,15 @@ export default function BankPayment() {
         newErrors.chequeClearDate = "Cheque Clear Date is required";
       }
     }
-
+    if (form.type === "Purchase" && !purchaseType?.value) {
+      newErrors.purchaseType = "Purchase Type is required";
+    }
+    if (
+      form.type === "Purchase" &&
+      amount > Number(purchaseBill?.pendingAmount)
+    ) {
+      newErrors.amount = "Amount cannot exceed the pending amount";
+    }
     setErrors(newErrors);
 
     return Object.keys(newErrors).length === 0;
@@ -445,8 +444,6 @@ export default function BankPayment() {
 
     setShowDrawer(true);
   };
-
- 
 
   const handleBulkDelete = () => {
     setRows(rows.filter((row) => !selectedIds.includes(row.id)));
@@ -511,6 +508,7 @@ export default function BankPayment() {
       setShowDrawer(false);
       setPurchaseType(null);
       setPurchaseBill(null);
+      await getAccounts();
       setPurchaseBills([]);
       setPaymentProof(null);
     } catch (error: any) {
@@ -1151,6 +1149,12 @@ export default function BankPayment() {
                             ]}
                             onChange={(value: any) => {
                               setPurchaseBill(value);
+                              setErrors((prev) => ({
+                                ...prev,
+                                purchaseBill: "",
+                                amount: "",
+                                oppAccount: "",
+                              }));
                               const purchase = purchaseBills.find(
                                 (p) => p.value === value?.value,
                               );
