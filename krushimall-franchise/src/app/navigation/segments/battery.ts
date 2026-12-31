@@ -19,7 +19,7 @@ export const battery: NavigationTree = {
       title: "Battery Item",
       path: "/battery/BatteryItem",
     },
-     {
+    {
       id: "battery",
       type: "item",
       title: "Barcode Generator",
@@ -30,6 +30,12 @@ export const battery: NavigationTree = {
       type: "item",
       title: "Battery Purchase Register",
       path: "/battery/battery-purchase",
+    },
+    {
+      id: "battery",
+      type: "item",
+      title: "Battery Sales Register",
+      path: "/battery/battery-sales",
     },
   ],
 };

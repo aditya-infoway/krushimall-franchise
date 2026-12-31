@@ -216,6 +216,36 @@ const protectedRoutes: RouteObject = {
                 },
               ],
             },
+
+            {
+              path: "battery-sales",
+              children: [
+                {
+                  index: true,
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/battery/battery-sales/index")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "add",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/battery/battery-sales/sales-register")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "view/:id",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/battery/battery-sales/view")
+                    ).default,
+                  }),
+                },
+              ],
+            },
           ],
         },
 
