@@ -18,6 +18,7 @@ const PREFIX_OPTIONS = [
   { value: "CONTRA", label: "CONTRA" },
   { value: "IMPLEMENT_QUOTATION", label: "IMPLEMENT QUOTATION/Lead" },
     { value: "TYRE_SALES", label: "TYRE SALES" },
+    { value: "BATTERY_SALES", label: "BATTERY SALES" },
 ];
 
 export default function General() {

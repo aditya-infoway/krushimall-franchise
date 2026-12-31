@@ -290,15 +290,15 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                 <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Customer Name
                 </Th>
-                <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+                {/* <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Bill No.
-                </Th>
+                </Th> */}
                 <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Sales Bill No.
                 </Th>
-                <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+                {/* <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Location
-                </Th>
+                </Th> */}
                 <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Total Qty
                 </Th>
@@ -306,7 +306,7 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                   Total Amount
                 </Th>
                 <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
-                  Freight + Ins + Other
+                  Other + Discount
                 </Th>
                 <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   CGST
@@ -320,9 +320,9 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                 <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Grand Total
                 </Th>
-                <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+                {/* <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Status
-                </Th>
+                </Th> */}
                 <Th className="py-3.5 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
                   Created By
                 </Th>
@@ -358,6 +358,9 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                       <div className="flex items-center justify-center gap-2">
                         <button
                           type="button"
+                          onClick={() =>
+                            navigate(`/battery/battery-sales/view/${item.id}`)
+                          }
                           className="cursor-pointer text-blue-500 hover:text-blue-700"
                           title="View"
                         >
@@ -365,6 +368,11 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                         </button>
                         <button
                           type="button"
+                          onClick={() =>
+                            navigate(
+                              `/battery/battery-sales/view/${item.id}?print=1`,
+                            )
+                          }
                           className="cursor-pointer text-green-500 hover:text-green-700"
                           title="Print"
                         >
@@ -372,7 +380,6 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                         </button>
                       </div>
                     </Td>
-
                     <Td className="py-4 whitespace-nowrap">
                       {item.salesDate
                         ? item.salesDate.split("-").reverse().join("-")
@@ -380,9 +387,9 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                     </Td>
                     <Td className="py-4">{item.terms}</Td>
                     <Td className="py-4 font-medium">{item.customerName}</Td>
-                    <Td className="py-4">{item.billNo}</Td>
+                    {/* <Td className="py-4">{item.billNo}</Td> */}
                     <Td className="py-4">{item.salesBillNo}</Td>
-                    <Td className="py-4">{item.salesLocation}</Td>
+                    {/* <Td className="py-4">{item.salesLocation}</Td> */}
                     <Td className="py-4 text-right">{item.totalQuantity}</Td>
                     <Td className="py-4 text-right">
                       ₹{fmt(item.totalAmount)}
@@ -396,13 +403,13 @@ const BatterySalesRegister: React.FC<BatterySalesRegisterProps> = ({
                     <Td className="py-4 text-right font-bold text-blue-600 dark:text-blue-400">
                       ₹{fmt(item.grandTotal)}
                     </Td>
-                    <Td className="py-4">
+                    {/* <Td className="py-4">
                       <span
                         className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusColors[item.status]}`}
                       >
                         {item.status}
                       </span>
-                    </Td>
+                    </Td> */}
                     <Td className="py-4">{item.createdBy}</Td>
                     <Td className="py-4">{item.createdType}</Td>
                   </Tr>

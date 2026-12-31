@@ -307,7 +307,15 @@ const BatterySalesBill: React.FC<BatterySalesBillProps> = ({ onBack }) => {
 
   const companyId = Number(localStorage.getItem("companyId"));
   const financialYearId = Number(localStorage.getItem("financialYearId"));
-
+  useEffect(() => {
+    if (isEdit || !companyId || !financialYearId) return;
+    apiHelper
+      .get(
+        `/franchises/battery-sales/bill-no?companyId=${companyId}&financialYearId=${financialYearId}`,
+      )
+      .then((res: any) => setSalesBillNo(res.billNo || res.data?.billNo || ""))
+      .catch(() => toast.error("Failed to get invoice no"));
+  }, [isEdit, companyId, financialYearId]);
   const updateBankDetails = (key: keyof BankDetailsData, value: string) =>
     setBankDetails((b) => ({ ...b, [key]: value }));
 
@@ -380,7 +388,15 @@ const BatterySalesBill: React.FC<BatterySalesBillProps> = ({ onBack }) => {
     const lineTotal = Number(r.ratePer) * Number(r.qty || 1);
     return sum + (lineTotal * Number(r.gstPercent || 0)) / 100;
   }, 0);
+  const selectedParty = parties.find((p) => String(p.id) === String(partyId));
+  const isSameState = company?.stateCode === selectedParty?.stateCode;
 
+  const gstAmount = Number(totalGST.toFixed(2));
+  const cgst =
+    selectedParty && isSameState ? Number((gstAmount / 2).toFixed(2)) : 0;
+  const sgst =
+    selectedParty && isSameState ? Number((gstAmount - cgst).toFixed(2)) : 0;
+  const igst = selectedParty && !isSameState ? gstAmount : 0;
   const otherNum = Number(otherCharge) || 0;
   const discountNum = Number(discount) || 0;
 
@@ -642,8 +658,12 @@ const BatterySalesBill: React.FC<BatterySalesBillProps> = ({ onBack }) => {
       proRataMonths: String(v.proRataMonths || ""),
       vehicleVariant: v.vehicleVariant,
       serialNo,
+      qty: 1,
       ratePer: String(v.sellingPrice),
       gstPercent: String(Number(v.taxSlab)),
+      amount: String(
+        Number((v.sellingPrice * (1 + Number(v.taxSlab) / 100)).toFixed(2)),
+      ),
     });
     setVehicleModalOpen(false);
     setVehicleSearch("");
@@ -896,9 +916,9 @@ const BatterySalesBill: React.FC<BatterySalesBillProps> = ({ onBack }) => {
         totalQty: totalQuantity,
         totalAmount: totalValue,
         grandTotal,
-        cgst: 0,
-        sgst: 0,
-        igst: 0,
+        cgst,
+        sgst,
+        igst,
         items: rows.map((r) => ({
           batteryItemId: r.batteryItemId,
           itemName: r.item,
@@ -1455,6 +1475,26 @@ const BatterySalesBill: React.FC<BatterySalesBillProps> = ({ onBack }) => {
                     - ₹ {fmt(discountNum)}
                   </span>
                 </div>
+                {selectedParty &&
+                  (isSameState
+                    ? [
+                        ["CGST", cgst],
+                        ["SGST", sgst],
+                      ]
+                    : [["IGST", igst]]
+                  ).map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="flex items-center justify-between border-t border-gray-100 pt-2 dark:border-gray-700/60"
+                    >
+                      <span className="text-gray-600 dark:text-gray-400">
+                        {label}
+                      </span>
+                      <span className="font-semibold text-gray-900 dark:text-gray-100">
+                        ₹ {fmt(Number(value))}
+                      </span>
+                    </div>
+                  ))}
                 <div className="flex items-center justify-between border-t border-gray-300 pt-2.5 dark:border-gray-600">
                   <span className="text-base font-bold text-gray-900 dark:text-white">
                     Grand Total

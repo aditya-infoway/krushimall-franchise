@@ -72,7 +72,7 @@ const BatteryHistory = () => {
   const fetchHistory = async () => {
     try {
       setLoading(true);
-      const res = await apiHelper.get(`/battery-purchases/stock-history/${id}`);
+      const res = await apiHelper.get(`/franchises/battery-purchases/stock-history/${id}`);
 
       // Date ke hisaab se sort karo (same date ho to Opening Stock pehle)
       // Sort oldest -> newest (Opening first)
