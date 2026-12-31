@@ -171,6 +171,14 @@ const protectedRoutes: RouteObject = {
               }),
             },
             {
+              path: "BarcodeManagerPage",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/battery/BarcodeManagerPage")
+                ).default,
+              }),
+            },
+            {
               path: "battery-purchase",
               children: [
                 // ← nested children
@@ -226,6 +234,14 @@ const protectedRoutes: RouteObject = {
                 Component: (await import("@/app/pages/tyre/TyreItem")).default,
               }),
             },
+            {
+              path: "TyreBarcodeManagerPage",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/tyre/TyreBarcodeManagerPage")
+                ).default,
+              }),
+            },
             // ↓↓↓ THIS MUST BE A CHILD OF "tyre"
             {
               path: "tyre-purchase",
@@ -259,6 +275,35 @@ const protectedRoutes: RouteObject = {
                   lazy: async () => ({
                     Component: (
                       await import("@/app/pages/tyre/tyre-purchase/purchaseitemlist")
+                    ).default,
+                  }),
+                },
+              ],
+            },
+            {
+              path: "tyre-sales",
+              children: [
+                {
+                  index: true,
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/tyre/tyre-sales/index")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "add",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/tyre/tyre-sales/sales-register")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "view/:id",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/tyre/tyre-sales/view")
                     ).default,
                   }),
                 },
@@ -711,9 +756,8 @@ const protectedRoutes: RouteObject = {
             {
               path: "implement/Followup/:id",
               lazy: async () => ({
-                Component: (
-                  await import("@/app/pages/leadmaster/followup")
-                ).default,
+                Component: (await import("@/app/pages/leadmaster/followup"))
+                  .default,
               }),
             },
             {
@@ -748,7 +792,7 @@ const protectedRoutes: RouteObject = {
                 ).default,
               }),
             },
-                      {
+            {
               path: "testdrivehistory",
               lazy: async () => ({
                 Component: (
@@ -782,7 +826,7 @@ const protectedRoutes: RouteObject = {
             // },
           ],
         },
- {
+        {
           path: "followups",
           children: [
             {

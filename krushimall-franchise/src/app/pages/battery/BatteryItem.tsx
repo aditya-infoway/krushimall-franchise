@@ -30,7 +30,7 @@ import { RiFileExcel2Fill, RiFilePdfFill } from "react-icons/ri";
 import { Combobox } from "@/components/shared/form/Combobox";
 
 // Local Imports
-import { Button, Checkbox, Input } from "@/components/ui";
+import { Button, Checkbox, Input, Radio } from "@/components/ui";
 import { Table, THead, TBody, Tr, Th, Td } from "@/components/ui/Table";
 import { Listbox } from "@/components/shared/form/StyledListbox";
 
@@ -176,6 +176,7 @@ type FormValues = {
   openingStock: string;
   minimumStock: string;
   barCode: string;
+  barCodeMode: string;
   warrantyMonths: string;
   proRataMonths: string;
   vehicleVariant: string;
@@ -292,6 +293,17 @@ export default function BatteryItemPage() {
     }
   };
 
+  const fillAutoBarcode = async () => {
+    try {
+      const res: any = await apiHelper.get(
+        "/franchises/battery-items/next-barcode",
+      );
+      setValue("barCode", res?.barCode ?? res?.data?.barCode ?? "");
+    } catch (err) {
+      console.error("Failed to get battery barcode:", err);
+    }
+  };
+
   const {
     register,
     handleSubmit,
@@ -322,6 +334,7 @@ export default function BatteryItemPage() {
       openingStock: "0",
       minimumStock: "0",
       barCode: "",
+      barCodeMode: "auto",
       warrantyMonths: "",
       proRataMonths: "",
       vehicleVariant: "",
@@ -355,12 +368,14 @@ export default function BatteryItemPage() {
       openingStock: "0",
       minimumStock: "0",
       barCode: "",
+      barCodeMode: "auto",
       warrantyMonths: "",
       proRataMonths: "",
       vehicleVariant: "",
       status: "ACTIVE",
     });
     setShowDrawer(true);
+    fillAutoBarcode();
   };
 
   const handleOpenEditDrawer = (item: BatteryItem) => {
@@ -387,6 +402,7 @@ export default function BatteryItemPage() {
       mrp: item.mrp != null ? String(item.mrp) : "0",
       openingStock: item.openingStock != null ? String(item.openingStock) : "0",
       minimumStock: item.minimumStock != null ? String(item.minimumStock) : "0",
+      barCodeMode: item.barCode?.startsWith("BATITM") ? "auto" : "manual",
       barCode: item.barCode || "",
       warrantyMonths:
         item.warrantyMonths != null ? String(item.warrantyMonths) : "",
@@ -416,7 +432,9 @@ export default function BatteryItemPage() {
     try {
       if (isBulkDelete) {
         await Promise.all(
-          selectedIds.map((id) => apiHelper.delete(`/franchises/battery-items/${id}`)),
+          selectedIds.map((id) =>
+            apiHelper.delete(`/franchises/battery-items/${id}`),
+          ),
         );
         toast.success(`${selectedIds.length} battery items deleted!`);
         await getBatteryItems();
@@ -445,7 +463,9 @@ export default function BatteryItemPage() {
   const handleToggleStatus = async (item: BatteryItem) => {
     try {
       const newStatus = item.status === "ACTIVE" ? "INACTIVE" : "ACTIVE";
-      await apiHelper.put(`/franchises/battery-items/${item.id}`, { status: newStatus });
+      await apiHelper.put(`/franchises/battery-items/${item.id}`, {
+        status: newStatus,
+      });
       await getBatteryItems();
     } catch (err) {
       console.error("Failed to toggle status:", err);
@@ -480,6 +500,7 @@ export default function BatteryItemPage() {
         mrp: data.mrp ? Number(data.mrp) : 0,
         openingStock: data.openingStock ? Number(data.openingStock) : 0,
         minimumStock: data.minimumStock ? Number(data.minimumStock) : 0,
+        barCodeMode: data.barCodeMode,
         barCode: data.barCode?.trim() || null,
         warrantyMonths: data.warrantyMonths
           ? Number(data.warrantyMonths)
@@ -1418,16 +1439,38 @@ export default function BatteryItemPage() {
                           {...register("minimumStock")}
                         />
                       </div>
-
                       <div>
-                        <label className="mb-1.5 block text-sm font-medium">
-                          Bar Code
+                        <label className="mb-2 block text-sm font-medium">
+                          Barcode Setup
                         </label>
-                        <Input
-                          type="text"
-                          placeholder="Enter Bar Code"
-                          {...register("barCode")}
-                        />
+                        <div className="mb-3 flex gap-6">
+                          <Radio
+                            label="Manually"
+                            name="barCodeMode"
+                            checked={watched.barCodeMode === "manual"}
+                            onChange={() => {
+                              setValue("barCodeMode", "manual");
+                              setValue("barCode", "");
+                            }}
+                          />
+                          <Radio
+                            label="Generate Automatically"
+                            name="barCodeMode"
+                            checked={watched.barCodeMode === "auto"}
+                            onChange={() => {
+                              setValue("barCodeMode", "auto");
+                              fillAutoBarcode();
+                            }}
+                          />
+                        </div>
+                        <div className="max-w-sm">
+                          <Input
+                            type="text"
+                            placeholder="Enter Bar Code"
+                            readOnly={watched.barCodeMode === "auto"}
+                            {...register("barCode")}
+                          />
+                        </div>
                       </div>
 
                       <div>

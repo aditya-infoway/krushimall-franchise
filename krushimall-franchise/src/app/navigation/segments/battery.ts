@@ -19,6 +19,12 @@ export const battery: NavigationTree = {
       title: "Battery Item",
       path: "/battery/BatteryItem",
     },
+     {
+      id: "battery",
+      type: "item",
+      title: "Barcode Generator",
+      path: "/battery/BarcodeManagerPage",
+    },
     {
       id: "battery",
       type: "item",

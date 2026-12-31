@@ -22,8 +22,20 @@ export const tyre: NavigationTree = {
     {
       id: "tyre",
       type: "item",
+      title: "Barcode Generator",
+      path: "/tyre/TyreBarcodeManagerPage",
+    },
+    {
+      id: "tyre",
+      type: "item",
       title: "Tyre Purchase Register",
       path: "/tyre/tyre-purchase",
+    },
+    {
+      id: "tyre",
+      type: "item",
+      title: "Tyre Sales Register",
+      path: "/tyre/tyre-sales",
     },
   ],
 };
