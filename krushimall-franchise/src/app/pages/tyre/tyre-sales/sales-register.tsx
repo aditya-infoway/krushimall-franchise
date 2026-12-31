@@ -52,6 +52,7 @@ interface VehicleOption {
   warrantyMonths: number;
   warrantyKm: number;
   sellingPrice: number;
+  barCode: string;
   status: string;
 }
 
@@ -392,7 +393,15 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
     const lineTotal = Number(r.ratePer) * Number(r.qty || 1);
     return sum + (lineTotal * Number(r.gstPercent || 0)) / 100;
   }, 0);
+  const selectedParty = parties.find((p) => String(p.id) === String(partyId));
+  const isSameState = company?.stateCode === selectedParty?.stateCode;
 
+  const gstAmount = Number(totalGST.toFixed(2));
+  const cgst =
+    selectedParty && isSameState ? Number((gstAmount / 2).toFixed(2)) : 0;
+  const sgst =
+    selectedParty && isSameState ? Number((gstAmount - cgst).toFixed(2)) : 0;
+  const igst = selectedParty && !isSameState ? gstAmount : 0;
   const otherNum = Number(otherCharge) || 0;
   const discountNum = Number(discount) || 0;
 
@@ -506,6 +515,7 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
           plyRating: item.plyRating || "",
           loadIndex: item.loadIndex || "",
           speedRating: item.speedRating || "",
+          barCode: item.barCode || "",
           tyrePosition: item.tyrePosition || "",
           treadPattern: item.treadPattern || "",
           vehicleVariant: item.vehicleVariant || "",
@@ -532,7 +542,16 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
     };
     load();
   }, [id]);
+  useEffect(() => {
+    if (isEdit || !companyId || !financialYearId) return;
 
+    apiHelper
+      .get(
+        `/franchises/tyre-sales/bill-no?companyId=${companyId}&financialYearId=${financialYearId}`,
+      )
+      .then((res: any) => setSalesBillNo(res.billNo || ""))
+      .catch(() => toast.error("Failed to generate Invoice No"));
+  }, [isEdit, companyId, financialYearId]);
   const getSale = async (id: string) => {
     try {
       const res = await apiHelper.get(`/franchises/tyre-sales/${id}`);
@@ -630,7 +649,7 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
     );
     if (!v || used) return [];
 
-    const text = `${v.itemName} ${v.brandName} ${v.itemCode} ${v.tyreType} ${v.construction} ${v.tyreSize} ${v.rimDiameter} ${s.serialNo}`;
+    const text = `${v.itemName} ${v.brandName} ${v.itemCode} ${v.barCode} ${v.tyreType} ${v.construction} ${v.tyreSize} ${v.rimDiameter} ${s.serialNo}`;
 
     return text.toLowerCase().includes(vehicleSearch.trim().toLowerCase())
       ? [{ v, ...s }]
@@ -666,12 +685,64 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
       warrantyMonths: String(v.warrantyMonths || ""),
       warrantyKm: String(v.warrantyKm || ""),
       serialNo,
+      qty: 1,
       ratePer: String(v.sellingPrice),
       gstPercent: String(Number(v.taxSlab)),
+      amount: String(
+        Number((v.sellingPrice * (1 + Number(v.taxSlab) / 100)).toFixed(2)),
+      ),
     });
     setVehicleModalOpen(false);
     setVehicleSearch("");
   };
+  const handleBarcodeScan = async () => {
+    const code = barcode.trim();
+    if (!code) return;
+
+    const v = vehicleOptions.find(
+      (o) => o.barCode.toLowerCase() === code.toLowerCase(),
+    );
+    if (!v) {
+      toast.error(`No tyre item found for barcode ${code}`);
+      return;
+    }
+
+    try {
+      const res: any = await apiHelper.get(
+        `/franchises/tyre-sales/available-stock?saleId=${id || ""}`,
+      );
+      const available = (Array.isArray(res.data) ? res.data : []).filter(
+        (s: any) =>
+          s.tyreItemId === v.id &&
+          !rows.some((r) => r.tyreItemId === v.id && r.serialNo === s.serialNo),
+      );
+
+      if (available.length === 0) {
+        toast.warning(`No stock available for ${v.itemName}`);
+      } else if (available.length === 1) {
+        handleVehicleSelect(
+          v,
+          available[0].serialNo,
+          available[0].availableQty,
+        );
+      } else {
+        // Several serial numbers: let the user pick one
+        setVehicleSearch(v.barCode);
+        setVehicleModalOpen(true);
+      }
+      setBarcode("");
+    } catch {
+      toast.error("Failed to load stock");
+    }
+  };
+  useEffect(() => {
+    const code = barcode.trim().toLowerCase();
+    if (!vehicleOptions.some((o) => code && o.barCode.toLowerCase() === code))
+      return;
+
+    const timer = setTimeout(handleBarcodeScan, 400);
+    return () => clearTimeout(timer);
+  }, [barcode, vehicleOptions]);
 
   const saveDraftRow = () => {
     if (!draft.item.trim()) {
@@ -920,9 +991,9 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
         totalQty: totalQuantity,
         totalAmount: totalValue,
         grandTotal,
-        cgst: 0,
-        sgst: 0,
-        igst: 0,
+        cgst,
+        sgst,
+        igst,
         items: rows.map((r) => ({
           tyreItemId: r.tyreItemId,
           itemName: r.item,
@@ -1053,9 +1124,9 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
               Invoice No.
             </label>
             <Input
-              placeholder="Enter Invoice No"
+              placeholder="Auto generated"
               value={salesBillNo}
-              onChange={(e) => setSalesBillNo(e.target.value)}
+              readOnly
               className="w-full"
             />
           </div>
@@ -1077,9 +1148,15 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
               Barcode
             </label>
             <Input
-              placeholder="Enter Barcode"
+              placeholder="Scan barcode and press Enter"
               value={barcode}
               onChange={(e) => setBarcode(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleBarcodeScan();
+                }
+              }}
               className="w-full"
             />
           </div>
@@ -1149,6 +1226,7 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
                   min={1}
                   placeholder="Qty"
                   value={draft.qty || ""}
+                  readOnly
                   onChange={(e) => updateDraft("qty", Number(e.target.value))}
                 />
               </div>
@@ -1287,6 +1365,7 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
                         min={1}
                         placeholder="Qty"
                         value={draft.qty || ""}
+                        readOnly
                         onChange={(e) =>
                           updateDraft("qty", Number(e.target.value))
                         }
@@ -1485,6 +1564,26 @@ const TyreSalesBill: React.FC<TyreSalesBillProps> = ({ onBack }) => {
                     - ₹ {fmt(discountNum)}
                   </span>
                 </div>
+                {selectedParty &&
+                  (isSameState
+                    ? [
+                        ["CGST", cgst],
+                        ["SGST", sgst],
+                      ]
+                    : [["IGST", igst]]
+                  ).map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="flex items-center justify-between border-t border-gray-100 pt-2 dark:border-gray-700/60"
+                    >
+                      <span className="text-gray-600 dark:text-gray-400">
+                        {label}
+                      </span>
+                      <span className="font-semibold text-gray-900 dark:text-gray-100">
+                        ₹ {fmt(Number(value))}
+                      </span>
+                    </div>
+                  ))}
                 <div className="flex items-center justify-between border-t border-gray-300 pt-2.5 dark:border-gray-600">
                   <span className="text-base font-bold text-gray-900 dark:text-white">
                     Grand Total

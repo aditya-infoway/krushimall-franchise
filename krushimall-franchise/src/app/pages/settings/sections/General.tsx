@@ -17,6 +17,7 @@ const PREFIX_OPTIONS = [
   { value: "BANK_RECEIPT", label: "BANK RECEIPT" },
   { value: "CONTRA", label: "CONTRA" },
   { value: "IMPLEMENT_QUOTATION", label: "IMPLEMENT QUOTATION/Lead" },
+    { value: "TYRE_SALES", label: "TYRE SALES" },
 ];
 
 export default function General() {
