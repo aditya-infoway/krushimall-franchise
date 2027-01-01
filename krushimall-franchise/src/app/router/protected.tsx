@@ -519,6 +519,36 @@ const protectedRoutes: RouteObject = {
                 },
               ],
             },
+
+            {
+              path: "implement-sales",
+              children: [
+                {
+                  index: true,
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/implement/implement-sales/index")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "add",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/implement/implement-sales/sales-register")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "view/:id",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/implement/implement-sales/view")
+                    ).default,
+                  }),
+                },
+              ],
+            },
           ],
         },
 

@@ -8,17 +8,18 @@ import apiHelper from "@/utils/apiHelper";
 
 const PREFIX_OPTIONS = [
   { value: "BATTERY_PURCHASE", label: "BATTERY PURCHASE" },
+  { value: "BATTERY_SALES", label: "BATTERY SALES" },
   { value: "TYRE_PURCHASE", label: "TYRE PURCHASE" },
+  { value: "TYRE_SALES", label: "TYRE SALES" },
   { value: "IRRIGATION_PURCHASE", label: "IRRIGATION PURCHASE" },
   { value: "IMPLEMENT_PURCHASE", label: "IMPLEMENT PURCHASE" },
+  { value: "IMPLEMENT_SALES", label: "IMPLEMENT SALES" },
   { value: "CASH_PAYMENT", label: "CASH PAYMENT" },
   { value: "CASH_RECEIPT", label: "CASH RECEIPT" },
   { value: "BANK_PAYMENT", label: "BANK PAYMENT" },
   { value: "BANK_RECEIPT", label: "BANK RECEIPT" },
   { value: "CONTRA", label: "CONTRA" },
   { value: "IMPLEMENT_QUOTATION", label: "IMPLEMENT QUOTATION/Lead" },
-    { value: "TYRE_SALES", label: "TYRE SALES" },
-    { value: "BATTERY_SALES", label: "BATTERY SALES" },
 ];
 
 export default function General() {

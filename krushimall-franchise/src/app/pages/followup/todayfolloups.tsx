@@ -290,7 +290,7 @@ const TodayFollowUps: React.FC = () => {
       <div className="dark:border-dark-600 mb-6 flex items-center gap-1 border-b border-gray-200">
         <button
           onClick={() => setView("grid")}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all ${
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
             view === "grid"
               ? "border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400"
               : "border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
@@ -301,7 +301,7 @@ const TodayFollowUps: React.FC = () => {
         </button>
         <button
           onClick={() => setView("table")}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all ${
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
             view === "table"
               ? "border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400"
               : "border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
@@ -456,7 +456,7 @@ const TodayFollowUps: React.FC = () => {
                           <td className="px-4 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">
                             <button
                               onClick={() => handleViewClick(item.id)}
-                              className="text-blue-600 hover:underline"
+                              className="text-primary-600 hover:underline cursor-pointer"
                             >
                               View
                             </button>

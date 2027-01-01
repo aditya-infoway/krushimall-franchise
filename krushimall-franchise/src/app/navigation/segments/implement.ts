@@ -62,5 +62,11 @@ export const implement: NavigationTree = {
       title: "Implement Purchase",
       path: "/implement/implement-purchase",
     },
+     {
+      id: "implement",
+      type: "item",
+      title: "Implement Sales",
+      path: "/implement/implement-sales",
+    },
   ],
 };
