@@ -68,7 +68,7 @@ export default function TyreInventory() {
 
   const fetchInventory = async () => {
     try {
-      const res = await apiHelper.get("/tyre-purchases/stock-inventory");
+      const res = await apiHelper.get("/franchises/tyre-purchases/stock-inventory");
       setRows(res.data || []);
     } catch (error: any) {
       console.error("Failed to fetch battery inventory:", error);

@@ -1915,10 +1915,11 @@ const IrrigationSalesBill: React.FC<IrrigationSalesBillProps> = ({
             <thead>
               <tr className="dark:bg-dark-600 bg-gray-100 text-left whitespace-nowrap">
                 <th className="w-12 p-2">#</th>
+                <th className="p-2">Serial No</th>
                 <th className="p-2">Item Name</th>
                 <th className="p-2">Brand</th>
                 <th className="p-2">Item Code</th>
-                <th className="p-2">Serial No</th>
+                
                 <th className="p-2">Available Qty</th>
                 <th className="p-2">GST</th>
                 <th className="p-2">Product Type</th>
@@ -1942,10 +1943,12 @@ const IrrigationSalesBill: React.FC<IrrigationSalesBillProps> = ({
                       ✓
                     </button>
                   </td>
-                  <td className="p-2">{v.itemName}</td>
+                  <td className="p-2 font-mono font-semibold">{serialNo}</td>
+                    <td className="p-2">{v.itemName}</td>
                   <td className="p-2">{v.brandName}</td>
                   <td className="p-2">{v.itemCode}</td>
-                  <td className="p-2 font-mono font-semibold">{serialNo}</td>
+                   
+               
                   <td className="p-2">{availableQty}</td>
                   <td className="p-2">{v.taxSlab}%</td>
                   <td className="p-2">{v.productType}</td>
