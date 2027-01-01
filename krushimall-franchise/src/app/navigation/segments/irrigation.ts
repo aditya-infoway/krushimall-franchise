@@ -25,5 +25,11 @@ export const irrigation: NavigationTree = {
       title: "Irrigation Purchase Register",
       path: "/irrigation/irrigation-purchase",
     },
+    {
+      id: "irrigation",
+      type: "item",
+      title: "Irrigation Sales Register",
+      path: "/irrigation/irrigation-sales",
+    },
   ],
 };

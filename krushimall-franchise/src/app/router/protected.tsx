@@ -399,6 +399,35 @@ const protectedRoutes: RouteObject = {
                 },
               ],
             },
+              {
+              path: "irrigation-sales",
+              children: [
+                {
+                  index: true,
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/irrigation/irrigation-sales/index")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "add",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/irrigation/irrigation-sales/sales-register")
+                    ).default,
+                  }),
+                },
+                {
+                  path: "view/:id",
+                  lazy: async () => ({
+                    Component: (
+                      await import("@/app/pages/irrigation/irrigation-sales/view")
+                    ).default,
+                  }),
+                },
+              ],
+            },
           ],
         },
 

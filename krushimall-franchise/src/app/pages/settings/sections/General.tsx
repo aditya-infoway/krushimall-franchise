@@ -12,6 +12,7 @@ const PREFIX_OPTIONS = [
   { value: "TYRE_PURCHASE", label: "TYRE PURCHASE" },
   { value: "TYRE_SALES", label: "TYRE SALES" },
   { value: "IRRIGATION_PURCHASE", label: "IRRIGATION PURCHASE" },
+  { value: "IRRIGATION_SALES", label: "IRRIGATION SALES" },
   { value: "IMPLEMENT_PURCHASE", label: "IMPLEMENT PURCHASE" },
   { value: "IMPLEMENT_SALES", label: "IMPLEMENT SALES" },
   { value: "CASH_PAYMENT", label: "CASH PAYMENT" },
@@ -20,6 +21,8 @@ const PREFIX_OPTIONS = [
   { value: "BANK_RECEIPT", label: "BANK RECEIPT" },
   { value: "CONTRA", label: "CONTRA" },
   { value: "IMPLEMENT_QUOTATION", label: "IMPLEMENT QUOTATION/Lead" },
+  { value: "TYRE_SALES", label: "TYRE SALES" },
+  { value: "BATTERY_SALES", label: "BATTERY SALES" },
 ];
 
 export default function General() {
